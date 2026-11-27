@@ -119,8 +119,8 @@
     ctx.closePath(); ctx.fill();
     // a lighter meadow patch so plateaus read as land, not blobs
     var c = proj(dx, isl.y - cam.y, isl.h - cam.alt);
-    ctx.fillStyle = 'rgba(146,199,110,0.8)';
-    ctx.beginPath(); ctx.ellipse(c.x, c.y, isl.r * 0.45 * c.s, isl.r * 0.16 * c.s, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(146,199,110,0.55)';
+    ctx.beginPath(); ctx.ellipse(c.x, c.y, isl.r * 0.34 * c.s, isl.r * 0.12 * c.s, 0, 0, Math.PI * 2); ctx.fill();
   }
 
   function drawRunway(ctx, world, cam, proj) {
@@ -151,9 +151,9 @@
   function drawCloud(ctx, cl, cam, proj) {
     var dx = cl.x - cam.x; if (dx < -80 || dx > 3800) return;
     var p = proj(dx, cl.y - cam.y, cl.alt - cam.alt);
-    var r = 46 * cl.s * Math.min(p.s, 3.2);
+    var r = 38 * cl.s * Math.min(p.s, 2.2);
     if (r < 3) return;
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.fillStyle = 'rgba(255,255,255,0.62)';
     ctx.beginPath();
     ctx.ellipse(p.x, p.y, r * 1.7, r * 0.52, 0, 0, Math.PI * 2);
     ctx.ellipse(p.x - r * 0.7, p.y + r * 0.1, r * 0.9, r * 0.4, 0, 0, Math.PI * 2);

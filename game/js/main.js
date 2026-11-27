@@ -104,8 +104,7 @@
     ctx.translate(-W / 2, -H * 0.46);
     RRWorld.drawSkySea(ctx, W, H, cam);
     RRWorld.drawFarLayers(ctx, W, H, cam);
-    var sorted = world.islands.slice().sort(function (a, b) { return (b.x - a.x) - 0 || 0; });
-    // far islands first
+    // far islands first: draw in order of distance from the camera
     var drawList = world.islands.slice().sort(function (a, b) {
       return Math.abs(b.x - cam.x) - Math.abs(a.x - cam.x);
     });
@@ -157,15 +156,15 @@
     overlay.classList.add('hidden');
     RRHud.showHud(true);
     if (n === 1) {          // cover: chase view, ring ahead, islands below
-      plane.x = 420; plane.y = -18; plane.alt = 126; plane.speed = 49; plane.throttle = 0.6; plane.bank = -7; plane.pitch = 3;
+      plane.x = 420; plane.y = -18; plane.alt = 126; plane.speed = 49; plane.throttle = 0.6; plane.bank = -7; plane.pitch = 3; plane.vy = 2.4;
     } else if (n === 2) {   // low pass over an island, course bending right
-      plane.x = 2380; plane.y = 40; plane.alt = 96; plane.speed = 55; plane.throttle = 0.72; plane.bank = 16; plane.pitch = -2;
+      plane.x = 2380; plane.y = 40; plane.alt = 96; plane.speed = 55; plane.throttle = 0.72; plane.bank = 16; plane.pitch = -2; plane.vy = -1.2;
       mission.next = 2; mission.rings[0].state = 'passed'; mission.rings[1].state = 'passed'; mission.score = 1000;
     } else if (n === 3) {   // through the gold: ring filling the windscreen
-      plane.x = 3360; plane.y = -48; plane.alt = 92; plane.speed = 52; plane.throttle = 0.65; plane.bank = 5; plane.pitch = 1;
+      plane.x = 3360; plane.y = -48; plane.alt = 92; plane.speed = 52; plane.throttle = 0.65; plane.bank = 5; plane.pitch = 1; plane.vy = 0.8;
       mission.next = 3; mission.rings[0].state = 'passed'; mission.rings[1].state = 'passed'; mission.rings[2].state = 'passed'; mission.score = 1500;
     } else {                // final: runway ahead, gear down, on the glide
-      plane.x = 6330; plane.y = 6; plane.alt = 74; plane.speed = 33; plane.throttle = 0.28; plane.bank = 0; plane.pitch = -4; plane.fuel = 41;
+      plane.x = 6760; plane.y = 4; plane.alt = 27; plane.speed = 30; plane.throttle = 0.3; plane.bank = 0; plane.pitch = -4; plane.fuel = 41; plane.vy = -2.6;
       mission.next = 7; mission.rings.forEach(function (r) { r.state = 'passed'; }); mission.score = 3500;
     }
     plane.time = [38, 74, 96, 168][n - 1] || 0;

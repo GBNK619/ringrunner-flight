@@ -108,9 +108,9 @@
   function drawRunwayBeacon(ctx, world, cam, proj, pulse) {
     var rw = world.runway;
     var dx = (rw.x0 + rw.x1) / 2 - cam.x;
-    if (dx < 0 || dx > 7000) return;
+    if (dx < 420 || dx > 7000) return; // up close the strip itself is the guide
     var base = proj(dx, rw.y - cam.y, rw.alt - cam.alt);
-    var top = proj(dx, rw.y - cam.y, rw.alt + 320 - cam.alt);
+    var top = proj(dx, rw.y - cam.y, rw.alt + 200 - cam.alt);
     ctx.strokeStyle = 'rgba(255,215,94,' + (0.30 + 0.18 * Math.sin(pulse * 3)).toFixed(3) + ')';
     ctx.lineWidth = Math.max(2, base.s * 2.4);
     ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
