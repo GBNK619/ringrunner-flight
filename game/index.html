@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RINGRUNNER — Archipelago Courier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="960" height="600"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-left" class="panel">
+      <div class="row"><span class="lab">ALT</span><span id="h-alt" class="val">0</span><span class="unit">ft</span></div>
+      <div class="row"><span class="lab">SPD</span><span id="h-spd" class="val">0</span><span class="unit">kt</span></div>
+      <div class="row"><span class="lab">HDG</span><span id="h-hdg" class="val">090</span><span class="unit">deg</span></div>
+      <div class="row"><span class="lab">V/S</span><span id="h-vs" class="val">0</span><span class="unit">fpm</span></div>
+    </div>
+
+    <div id="hud-top">
+      <canvas id="compass" width="360" height="34"></canvas>
+      <div id="h-msg"></div>
+    </div>
+
+    <div id="hud-right" class="panel">
+      <div class="row"><span class="lab">RING</span><span id="h-ring" class="val">0/7</span></div>
+      <div class="row"><span class="lab">SCORE</span><span id="h-score" class="val">0</span></div>
+      <div class="row"><span class="lab">TIME</span><span id="h-time" class="val">0:00</span></div>
+      <div class="row"><span class="lab">THR</span><span id="h-thr" class="val">0%</span></div>
+    </div>
+
+    <div id="hud-bottom-left" class="panel">
+      <canvas id="horizon" width="150" height="110"></canvas>
+      <div class="mini-lab">ATTITUDE</div>
+    </div>
+
+    <div id="hud-bottom-right" class="panel">
+      <div class="bar-row"><span class="lab">FUEL</span><div class="bar"><div id="h-fuel" class="fill fuel"></div></div></div>
+      <div class="bar-row"><span class="lab">HULL</span><div class="bar"><div id="h-hull" class="fill hull"></div></div></div>
+      <div id="h-next" class="next-line">NEXT RING 0 m</div>
+    </div>
+
+    <div id="h-banner" class="hidden"></div>
+    <div id="h-help">W/S or ↑/↓ pitch · A/D or ←/→ bank · SHIFT throttle + · CTRL throttle − · SPACE air brake · R restart</div>
+  </div>
+
+  <div id="overlay">
+    <h1>RINGRUNNER</h1>
+    <p class="sub">ARCHIPELAGO COURIER</p>
+    <p id="ov-text">Fly the golden rings in order, then put her down on the last island's runway.<br>
+    Watch your fuel: full throttle drinks it, a gentle cruise sips it.</p>
+    <p id="ov-keys">W/S pitch · A/D bank · SHIFT / CTRL throttle · SPACE air brake</p>
+    <p id="ov-cta">Press ENTER or click to take off</p>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/flight.js"></script>
+<script src="js/plane.js"></script>
+<script src="js/rings.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

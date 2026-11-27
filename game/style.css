@@ -1,0 +1,69 @@
+/* RINGRUNNER — Archipelago Courier: page layout and HUD chrome. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #0b1622; height: 100%; }
+body {
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Segoe UI", Verdana, sans-serif; color: #eaf4ff;
+  user-select: none; overflow: hidden;
+}
+#stage { position: relative; width: min(100vw, 160vh); aspect-ratio: 8 / 5; }
+#view { width: 100%; height: 100%; display: block; background: #79a6d8; }
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.panel {
+  position: absolute; background: rgba(6, 18, 30, 0.62);
+  border: 1px solid rgba(140, 200, 255, 0.45); border-radius: 8px;
+  padding: 8px 12px; backdrop-filter: blur(2px);
+}
+#hud-left { top: 12px; left: 12px; min-width: 168px; }
+#hud-right { top: 12px; right: 12px; min-width: 168px; text-align: right; }
+#hud-right .row { justify-content: flex-end; }
+.row { display: flex; align-items: baseline; gap: 7px; line-height: 1.35; }
+.lab { font-size: 12px; letter-spacing: 2px; color: #8fc6ff; font-weight: 700; }
+.val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; }
+.unit { font-size: 12px; color: #b9d9f7; }
+
+#hud-top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); text-align: center; }
+#compass { background: rgba(6, 18, 30, 0.62); border: 1px solid rgba(140, 200, 255, 0.45); border-radius: 6px; }
+#h-msg { margin-top: 6px; font-size: 17px; font-weight: 800; letter-spacing: 3px; color: #ffd75e; text-shadow: 0 1px 3px #000; min-height: 22px; }
+#h-msg.warn { color: #ff5d47; animation: blink 0.5s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+#hud-bottom-left { bottom: 34px; left: 12px; text-align: center; }
+.mini-lab { font-size: 10px; letter-spacing: 2px; color: #8fc6ff; margin-top: 3px; font-weight: 700; }
+#hud-bottom-right { bottom: 34px; right: 12px; min-width: 218px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.bar { flex: 1; height: 13px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; overflow: hidden; }
+.fill { height: 100%; width: 100%; transition: width 0.2s linear; }
+.fill.fuel { background: linear-gradient(90deg, #ffb52e, #ffe066); }
+.fill.hull { background: linear-gradient(90deg, #37d67a, #a7f3c9); }
+.fill.low { background: linear-gradient(90deg, #e33f2e, #ff7a5c) !important; }
+.next-line { font-size: 12px; letter-spacing: 1px; color: #cfe8ff; margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+#h-banner {
+  position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 44px; font-weight: 900; letter-spacing: 6px; color: #ffd75e;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.65); text-align: center; white-space: nowrap;
+}
+#h-help {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; letter-spacing: 1px; color: rgba(230, 244, 255, 0.85);
+  text-shadow: 0 1px 2px #000; white-space: nowrap;
+}
+
+/* ---------- Overlay (title / result) ---------- */
+#overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at center, rgba(8, 24, 42, 0.25), rgba(8, 24, 42, 0.78));
+  cursor: pointer; padding: 20px;
+}
+#overlay h1 { font-size: 64px; letter-spacing: 10px; color: #ffd75e; text-shadow: 0 4px 14px rgba(0,0,0,0.7); }
+#overlay .sub { font-size: 19px; letter-spacing: 9px; color: #bfe0ff; margin: 2px 0 20px; }
+#ov-text { font-size: 16px; line-height: 1.55; color: #eaf4ff; max-width: 560px; }
+#ov-keys { margin-top: 16px; font-size: 13px; letter-spacing: 2px; color: #8fc6ff; }
+#ov-cta { margin-top: 22px; font-size: 18px; font-weight: 800; letter-spacing: 3px; color: #ffd75e; animation: blink 1.1s steps(2) infinite; }
+#overlay .score-big { font-size: 40px; color: #ffffff; font-weight: 900; margin: 8px 0; }
